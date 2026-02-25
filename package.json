@@ -1,0 +1,31 @@
+{
+  "name": "discord-ai-agent",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --outfile=dist/index.js --format=esm --platform=browser --target=esnext --minify --external:cloudflare:* --external:node:* --external:path --external:os",
+    "build:dev": "esbuild src/index.ts --bundle --outfile=dist/index.js --format=esm --platform=browser --target=esnext --external:cloudflare:* --external:node:* --external:path --external:os",
+    "dev": "wrangler dev",
+    "deploy:wrangler": "bun run build && wrangler deploy",
+    "deploy:terraform": "bun run build && cd terraform && terraform apply",
+    "register-commands": "tsx scripts/register-commands.ts",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint --write .",
+    "lint:check": "biome lint .",
+    "check": "biome check --write .",
+    "check:ci": "biome ci ."
+  },
+  "dependencies": {
+    "agents": "^0.6.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.4",
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "@types/node": "^25.3.0",
+    "esbuild": "^0.27.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.68.1"
+  }
+}

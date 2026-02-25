@@ -1,0 +1,13 @@
+name = "discord-ai-agent"
+main = "dist/index.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+minify = true
+
+ai = { binding = "AI" }
+
+[env.production]
+name = "discord-ai-agent"
+
+[env.production.ai]
+binding = "AI"
